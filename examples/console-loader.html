@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Console Loader - DOM Element Classifier</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .code-block {
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 15px;
+            margin: 20px 0;
+            overflow-x: auto;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 14px;
+        }
+        .code-block code {
+            white-space: pre;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .copy-btn {
+            background: #28a745;
+        }
+        .copy-btn:hover {
+            background: #218838;
+        }
+        h2 {
+            color: #333;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+        .instructions {
+            background: #e7f3ff;
+            border-left: 4px solid #007bff;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>🌐 Console Loader for DOM Element Classifier</h1>
+    
+    <div class="instructions">
+        <h3>📋 Instructions:</h3>
+        <ol>
+            <li>Make sure your local server is running on port 8000</li>
+            <li>Open any website you want to classify</li>
+            <li>Open browser console (F12 or Cmd+Option+I)</li>
+            <li>Copy the code snippet below</li>
+            <li>Paste it into the console and press Enter</li>
+            <li>Run: <code>classifyPage()</code></li>
+        </ol>
+    </div>
+
+    <div class="warning">
+        <strong>⚠️ Note:</strong> Update the <code>BASE_URL</code> in the snippet to match your server URL or CDN.
+    </div>
+
+    <h2>📝 Console Snippet</h2>
+    <div class="code-block">
+        <code id="snippet-code"></code>
+    </div>
+    <button class="copy-btn" onclick="copySnippet()">📋 Copy Snippet</button>
+
+    <h2>🚀 Quick Start</h2>
+    <div class="code-block">
+        <code>// After loading the snippet, run:
+classifyPage()
+
+// Or with custom options:
+classifyPage({ confidenceThreshold: 0.5 })
+
+// Inspect a specific element:
+inspectElement('.my-button')
+
+// Export results:
+const results = await classifyPage()
+exportResults(results)
+
+// Toggle overlay:
+toggleOverlay()</code>
+    </div>
+
+    <h2>📚 Available Functions</h2>
+    <ul>
+        <li><strong>classifyPage(options)</strong> - Classify entire page</li>
+        <li><strong>inspectElement(selector)</strong> - Classify specific element by CSS selector</li>
+        <li><strong>exportResults(results)</strong> - Export results as JSON file</li>
+        <li><strong>toggleOverlay()</strong> - Toggle debug overlay on/off</li>
+    </ul>
+
+    <h2>🔧 Configuration</h2>
+    <div class="code-block">
+        <code>classifyPage({
+  confidenceThreshold: 0.7,  // Minimum confidence (0-1)
+  debug: {
+    enabled: true,
+    overlay: true,           // Show visual overlay
+    logging: true            // Console logging
+  }
+})</code>
+    </div>
+
+    <script>
+        // Load the snippet
+        fetch('console-snippet.js')
+            .then(response => response.text())
+            .then(code => {
+                document.getElementById('snippet-code').textContent = code;
+            })
+            .catch(error => {
+                document.getElementById('snippet-code').textContent = 
+                    'Error loading snippet. Make sure console-snippet.js is in the same directory.';
+            });
+
+        function copySnippet() {
+            const code = document.getElementById('snippet-code').textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                alert('✅ Code copied to clipboard!');
+            }).catch(err => {
+                // Fallback for older browsers
+                const textarea = document.createElement('textarea');
+                textarea.value = code;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                alert('✅ Code copied to clipboard!');
+            });
+        }
+    </script>
+</body>
+</html>
+
