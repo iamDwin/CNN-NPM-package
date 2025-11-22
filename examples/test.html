@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Element Classifier - Test Page</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        /* Header */
+        header {
+            background: #fff;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2563eb;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .search-bar {
+            padding: 0.5rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .cart-icon, .menu-icon {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+        }
+        
+        /* Announcement Bar */
+        .announcement-bar {
+            background: #2563eb;
+            color: white;
+            text-align: center;
+            padding: 0.75rem;
+            font-size: 0.875rem;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        
+        .hero-headline {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-subheadline {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .hero-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+        
+        .hero-button {
+            background: white;
+            color: #2563eb;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.125rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 0.5rem;
+        }
+        
+        /* Content Section */
+        .content-section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-headline {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+        
+        /* Product Tiles */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .product-tile {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .product-tile:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+        }
+        
+        .product-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2563eb;
+            margin-bottom: 1rem;
+        }
+        
+        .product-button {
+            width: 100%;
+            padding: 0.75rem;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        /* Collection Tiles */
+        .collections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .collection-tile {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            height: 400px;
+        }
+        
+        .collection-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .collection-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 2rem;
+        }
+        
+        .collection-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .collection-button {
+            background: white;
+            color: #333;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        /* FAQ Section */
+        .faq-section {
+            padding: 4rem 2rem;
+            background: #f9fafb;
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-question {
+            background: white;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            cursor: pointer;
+        }
+        
+        .faq-question:hover {
+            border-color: #2563eb;
+        }
+        
+        /* Footer */
+        footer {
+            background: #1f2937;
+            color: white;
+            padding: 3rem 2rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+        }
+        
+        .footer-link {
+            display: block;
+            color: #d1d5db;
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-link:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-link {
+            width: 32px;
+            height: 32px;
+            display: inline-block;
+        }
+        
+        /* Test Controls */
+        .test-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 10000;
+        }
+        
+        .test-button {
+            padding: 0.5rem 1rem;
+            margin: 0.25rem;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.875rem;
+        }
+        
+        .test-button:hover {
+            background: #1d4ed8;
+        }
+        
+        .test-results {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f9fafb;
+            border-radius: 4px;
+            max-height: 200px;
+            overflow-y: auto;
+            font-size: 0.75rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        🎉 Free shipping on orders over $50! Shop now →
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">MyStore</div>
+        <nav>
+            <ul>
+                <li><a href="#shop">Shop</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <input type="text" class="search-bar" placeholder="Search...">
+            <svg class="search-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <svg class="cart-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <svg class="menu-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <h1 class="hero-headline">Welcome to Our Store</h1>
+        <h2 class="hero-subheadline">Discover Amazing Products</h2>
+        <img src="https://via.placeholder.com/800x400/667eea/ffffff?text=Hero+Image" alt="Hero" class="hero-image">
+        <button class="hero-button">Shop Now</button>
+        <button class="hero-button">Learn More</button>
+    </section>
+
+    <!-- Content Section -->
+    <section class="content-section">
+        <h2 class="section-headline">Featured Products</h2>
+        <div class="products-grid">
+            <div class="product-tile">
+                <img src="https://via.placeholder.com/300x300/2563eb/ffffff?text=Product+1" alt="Blue Shirt" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">Blue Shirt</h3>
+                    <div class="product-price">$29.99</div>
+                    <button class="product-button">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-tile">
+                <img src="https://via.placeholder.com/300x300/10b981/ffffff?text=Product+2" alt="Green Jacket" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">Green Jacket</h3>
+                    <div class="product-price">$79.99</div>
+                    <button class="product-button">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-tile">
+                <img src="https://via.placeholder.com/300x300/f59e0b/ffffff?text=Product+3" alt="Yellow Hat" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-name">Yellow Hat</h3>
+                    <div class="product-price">$19.99</div>
+                    <button class="product-button">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collections Section -->
+    <section class="content-section">
+        <h2 class="section-headline">Shop by Collection</h2>
+        <div class="collections-grid">
+            <div class="collection-tile">
+                <img src="https://via.placeholder.com/400x400/8b5cf6/ffffff?text=Summer+Collection" alt="Summer Collection" class="collection-image">
+                <div class="collection-info">
+                    <h3 class="collection-name">Summer Collection</h3>
+                    <button class="collection-button">Shop Collection</button>
+                </div>
+            </div>
+            <div class="collection-tile">
+                <img src="https://via.placeholder.com/400x400/ec4899/ffffff?text=Winter+Collection" alt="Winter Collection" class="collection-image">
+                <div class="collection-info">
+                    <h3 class="collection-name">Winter Collection</h3>
+                    <button class="collection-button">Shop Collection</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="faq-container">
+            <h2 class="section-headline">Frequently Asked Questions</h2>
+            <div class="faq-question">What is your return policy?</div>
+            <div class="faq-question">How long does shipping take?</div>
+            <div class="faq-question">Do you ship internationally?</div>
+            <div class="faq-question">What payment methods do you accept?</div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Company</h3>
+                <a href="#" class="footer-link">About Us</a>
+                <a href="#" class="footer-link">Careers</a>
+                <a href="#" class="footer-link">Contact</a>
+            </div>
+            <div class="footer-section">
+                <h3>Customer Service</h3>
+                <a href="#" class="footer-link">Shipping</a>
+                <a href="#" class="footer-link">Returns</a>
+                <a href="#" class="footer-link">FAQ</a>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <a href="#" class="footer-link">Privacy Policy</a>
+                <a href="#" class="footer-link">Terms of Service</a>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="https://facebook.com" class="social-link" aria-label="Facebook">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                    </a>
+                    <a href="https://twitter.com" class="social-link" aria-label="Twitter">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                        </svg>
+                    </a>
+                    <a href="https://instagram.com" class="social-link" aria-label="Instagram">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Test Controls -->
+    <div class="test-controls">
+        <h3 style="margin-bottom: 0.5rem; font-size: 0.875rem;">Test Controls</h3>
+        <button class="test-button" id="classify-btn">Classify DOM</button>
+        <button class="test-button" id="toggle-overlay-btn">Toggle Overlay</button>
+        <button class="test-button" id="export-btn">Export Results</button>
+        <div class="test-results" id="results"></div>
+    </div>
+
+    <!-- Import the classifier -->
+    <script type="module">
+        // Import from dist folder (adjust path if needed)
+        import { classifyDOM, DOMElementClassifier } from '../dist/index.js';
+
+        // Make functions available globally
+        window.classifyDOM = classifyDOM;
+        window.DOMElementClassifier = DOMElementClassifier;
+
+        let classifier = null;
+        let lastResults = null;
+
+        window.runClassification = async function() {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = 'Running classification...';
+            
+            try {
+                // Create classifier with debug overlay enabled
+                classifier = new DOMElementClassifier({
+                    debug: {
+                        enabled: true,
+                        overlay: true,
+                        logging: true
+                    },
+                    confidenceThreshold: 0.7
+                });
+
+                // Classify entire DOM
+                const results = await classifier.classifyDOM();
+                lastResults = results;
+
+                // Display results
+                resultsDiv.innerHTML = `
+                    <strong>Classification Results:</strong><br>
+                    Total: ${results.total}<br>
+                    Confident: ${results.confident}<br>
+                    Uncertain: ${results.uncertain}<br>
+                    <br>
+                    <strong>Top Classifications:</strong><br>
+                    ${Object.entries(results.summary)
+                        .slice(0, 10)
+                        .map(([type, count]) => `${type}: ${count}`)
+                        .join('<br>')}
+                `;
+
+                console.log('Classification Results:', results);
+                console.log('Elements:', results.elements);
+
+                // Log some example elements
+                results.elements.slice(0, 5).forEach((elem, idx) => {
+                    console.log(`Element ${idx + 1}:`, {
+                        type: elem.type,
+                        name: elem.classificationName,
+                        confidence: elem.confidence,
+                        selector: elem.selector
+                    });
+                });
+
+                // Check DOM for attributes
+                const sampleElements = document.querySelectorAll('[data-classification-name]');
+                console.log(`Found ${sampleElements.length} tagged elements`);
+                
+                if (sampleElements.length > 0) {
+                    console.log('Sample tagged element:', {
+                        element: sampleElements[0],
+                        classificationName: sampleElements[0].getAttribute('data-classification-name'),
+                        hmId: sampleElements[0].getAttribute('data-hm-id')
+                    });
+                }
+
+            } catch (error) {
+                resultsDiv.innerHTML = `Error: ${error.message}`;
+                console.error('Classification error:', error);
+            }
+        };
+
+        window.toggleOverlay = function() {
+            if (!classifier) {
+                alert('Please run classification first');
+                return;
+            }
+            
+            // Check if overlay is already visible in DOM
+            const overlayExists = document.getElementById('dom-classifier-overlay') !== null;
+            
+            if (overlayExists) {
+                classifier.disableDebugOverlay();
+                console.log('Overlay disabled');
+            } else {
+                classifier.enableDebugOverlay();
+                // If we have previous results, re-run classification to show overlay
+                if (lastResults) {
+                    classifier.classifyDOM({ debug: { overlay: true } }).then(results => {
+                        lastResults = results;
+                        console.log('Overlay enabled and updated');
+                    });
+                } else {
+                    console.log('Overlay enabled - run classification to see highlights');
+                }
+            }
+        };
+
+        window.exportResults = function() {
+            if (!classifier || !lastResults) {
+                alert('Please run classification first');
+                return;
+            }
+
+            const json = classifier.export(lastResults, { format: 'json' });
+            const csv = classifier.export(lastResults, { format: 'csv' });
+            
+            console.log('JSON Export:', json);
+            console.log('CSV Export:', csv);
+            
+            // Download files
+            downloadFile('classification-results.json', json);
+            downloadFile('classification-results.csv', csv);
+        };
+
+        function downloadFile(filename, content) {
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Attach event listeners after DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', attachListeners);
+        } else {
+            attachListeners();
+        }
+        
+        function attachListeners() {
+            const classifyBtn = document.getElementById('classify-btn');
+            const toggleBtn = document.getElementById('toggle-overlay-btn');
+            const exportBtn = document.getElementById('export-btn');
+            
+            if (classifyBtn) {
+                classifyBtn.addEventListener('click', window.runClassification);
+            }
+            if (toggleBtn) {
+                toggleBtn.addEventListener('click', window.toggleOverlay);
+            }
+            if (exportBtn) {
+                exportBtn.addEventListener('click', window.exportResults);
+            }
+        }
+    </script>
+</body>
+</html>
+

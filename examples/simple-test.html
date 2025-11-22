@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple Test - DOM Element Classifier</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 800px;
+        margin: 50px auto;
+        padding: 20px;
+      }
+      header {
+        background: #f0f0f0;
+        padding: 20px;
+        margin-bottom: 20px;
+      }
+      .logo {
+        font-size: 24px;
+        font-weight: bold;
+      }
+      nav a {
+        margin-right: 15px;
+      }
+      .hero {
+        background: #e0e0e0;
+        padding: 40px;
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      .product {
+        border: 1px solid #ddd;
+        padding: 20px;
+        margin-bottom: 20px;
+      }
+      button {
+        background: #007bff;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        cursor: pointer;
+        margin: 10px 5px;
+      }
+      #results {
+        margin-top: 20px;
+        padding: 20px;
+        background: #f9f9f9;
+        border: 1px solid #ddd;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">My Logo</div>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#about">About</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1>Hero Headline</h1>
+      <p>Hero description text</p>
+      <button>Hero Button</button>
+    </section>
+
+    <div class="product">
+      <h3>Product Name: Blue Shirt</h3>
+      <p>Price: $29.99</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <h3>Product Name: Red Hat</h3>
+      <p>Price: $19.99</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <button id="test-btn">Run Classification</button>
+    <div id="results"></div>
+
+    <script type="module">
+      import { classifyDOM } from "../dist/index.js";
+
+      window.test = async function () {
+        const resultsDiv = document.getElementById("results");
+        resultsDiv.innerHTML = "Classifying...";
+
+        try {
+          const results = await classifyDOM({
+            debug: {
+              overlay: true,
+              logging: true,
+            },
+          });
+
+          resultsDiv.innerHTML = `
+                    <h3>Results:</h3>
+                    <p>Total: ${results.total}</p>
+                    <p>Confident: ${results.confident}</p>
+                    <p>Uncertain: ${results.uncertain}</p>
+                    <h4>Classifications:</h4>
+                    <pre>${JSON.stringify(results.summary, null, 2)}</pre>
+                `;
+
+          console.log("Full results:", results);
+
+          // Check for attributes
+          const tagged = document.querySelectorAll(
+            "[data-classification-name]"
+          );
+          console.log(`Found ${tagged.length} tagged elements`);
+          tagged.forEach((el) => {
+            console.log(el.getAttribute("data-classification-name"), el);
+          });
+        } catch (error) {
+          resultsDiv.innerHTML = `Error: ${error.message}`;
+          console.error(error);
+        }
+      };
+
+      // Attach event listener after DOM is ready
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", () => {
+          const btn = document.getElementById("test-btn");
+          if (btn) btn.addEventListener("click", window.test);
+        });
+      } else {
+        const btn = document.getElementById("test-btn");
+        if (btn) btn.addEventListener("click", window.test);
+      }
+    </script>
+  </body>
+</html>
